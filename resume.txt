@@ -1,0 +1,43 @@
+PRANAY SAXENA
+Full Stack Developer / Cloud Engineering Enthusiast
+
+CONTACT
+Email: officialpranaysaxena363@gmail.com
+GitHub: https://github.com/pranaysaxena-glitch
+LinkedIn: https://www.linkedin.com/in/pranay-saxena-516b15385/
+
+PROFILE
+Computer Science Engineering student at Graphic Era (Deemed to be) University,
+interested in software engineering, full-stack development, backend systems,
+and cloud technologies. Focused on building practical applications and
+continuously developing technical skills.
+
+EDUCATION
+BTech, Computer Science Engineering
+Graphic Era (Deemed to be) University
+
+TECHNICAL SKILLS
+C, C++, Python, JavaScript, HTML, CSS, React, Next.js, Node.js, Express.js,
+FastAPI, REST APIs, PostgreSQL, SQL, AWS EC2, Docker, Git, GitHub, VS Code,
+Cloud Engineering, Generative AI fundamentals, AI integration.
+
+SELECTED PROJECTS
+
+FactLens AI
+An AI-oriented fact-checking project focused on analysing information and
+exploring machine learning concepts.
+Technologies: React, Python, FastAPI
+Repository: https://github.com/pranaysaxena-glitch/factlens-ai
+
+ElderShield
+A software project focused on user safety and communication, incorporating
+backend functionality and OTP-based authentication.
+Technologies: Node.js, Express.js, OTP authentication, SMS integration
+Repository: https://github.com/pranaysaxena-glitch/Eldershield
+Live demo: https://pranaysaxena-glitch.github.io/Eldershield/
+
+Virtual Campus ERP
+A virtual campus platform concept designed to bring academic resources,
+virtual interactions, and campus-related functionality into one environment.
+Technologies: JavaScript, frontend development, application logic
+Repository: https://github.com/eduverse-by-nexora/eduverse

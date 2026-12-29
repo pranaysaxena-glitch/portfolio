@@ -1,305 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pranay Saxena — Portfolio</title>
-<style>
-  :root {
-    --bg: #fbfaf8;
-    --ink: #1c1c1a;
-    --muted: #5f5c56;
-    --line: #e2ded6;
-    --accent: #2b4c3f;
-    --accent-dark: #1c332a;
-    --accent-soft: #e4ece7;
-    --tag-bg: #eef1ec;
-    --cream: #f4f1ea;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: Georgia, 'Times New Roman', serif;
-    line-height: 1.6;
-  }
-  .wrap {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* header */
-  .site-header {
-    background: var(--accent);
-    color: #fdfdfb;
-    padding: 28px 0 32px;
-  }
-  .site-header nav {
-    display: flex;
-    gap: 20px;
-    font-size: 0.9rem;
-    margin-bottom: 26px;
-  }
-  .site-header nav a {
-    color: #d8e5df;
-    text-decoration: none;
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .site-header nav a:hover {
-    color: #fff;
-    border-bottom-color: #fff;
-  }
-  .site-header h1 {
-    font-size: 2.1rem;
-    margin: 0 0 6px;
-    color: #fff;
-  }
-  .site-header p.role {
-    color: #cfe0d8;
-    margin: 0 0 18px;
-    font-size: 1.05rem;
-  }
-  .site-header p.lede {
-    max-width: 54ch;
-    margin: 0;
-    color: #e6efea;
-  }
-
-  /* main */
-  main {
-    background: var(--bg);
-  }
-  section {
-    margin-top: 52px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-  }
-  section:first-of-type {
-    border-top: none;
-    padding-top: 44px;
-  }
-  section h2 {
-    font-size: 1.1rem;
-    margin: 0 0 18px;
-    font-weight: normal;
-    color: var(--accent);
-  }
-  p { margin: 0 0 12px; }
-
-  .project {
-    margin-bottom: 20px;
-    padding: 16px 18px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  }
-  .project:hover {
-    border-color: var(--accent);
-    box-shadow: 0 2px 8px rgba(43, 76, 63, 0.1);
-    transform: translateY(-1px);
-  }
-  .project:last-child { margin-bottom: 0; }
-  .project h3 {
-    font-size: 1.05rem;
-    margin: 0 0 4px;
-  }
-  .project .status {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  .project p.desc {
-    color: var(--muted);
-    margin: 6px 0 10px;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tags span {
-    background: var(--tag-bg);
-    color: var(--accent);
-    font-size: 0.78rem;
-    padding: 3px 9px;
-    border-radius: 3px;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .project:hover .tags span {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 32px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 18px;
-  }
-  .skills-grid h4 {
-    font-size: 0.85rem;
-    margin: 0 0 6px;
-    color: var(--muted);
-    font-weight: normal;
-  }
-  .skills-grid p { margin: 0; }
-
-  .edu-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 16px 18px;
-  }
-  .edu-item .when {
-    color: var(--muted);
-    font-size: 0.9rem;
-    white-space: nowrap;
-  }
-
-  main a { color: var(--accent); }
-
-  /* footer */
-  .site-footer {
-    background: var(--accent-dark);
-    color: #cfe0d8;
-    margin-top: 64px;
-    padding: 36px 0 28px;
-  }
-  .site-footer p {
-    margin: 0 0 14px;
-    color: #dce9e2;
-  }
-  .contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .contact-links a {
-    display: inline-block;
-    color: #eef5f0;
-    text-decoration: none;
-    padding: 7px 14px;
-    border: 1px solid #4f6e60;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .contact-links a:hover {
-    background: #34584a;
-    border-color: #6f9484;
-  }
-  .site-footer .fine-print {
-    font-size: 0.82rem;
-    color: #90a89b;
-    border-top: 1px solid #345344;
-    padding-top: 16px;
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 480px) {
-    .skills-grid { grid-template-columns: 1fr; }
-    .edu-item { flex-direction: column; gap: 4px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111517">
+  <meta name="description" content="Pranay Saxena — full-stack developer and cloud engineering enthusiast exploring digital systems.">
+  <title>Pranay Saxena — Spatial Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <nav>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <h1>Pranay Saxena</h1>
-      <p class="role">Computer Science student &amp; independent builder</p>
-      <p class="lede">First-year B.Tech CSE student at Graphic Era Deemed to be University, Dehradun (2029). I work independently on projects that go beyond the standard first-year curriculum — full-stack web apps, applied ML/AI, and systems-level engineering.</p>
-    </div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Pranay Saxena, home">
+      <span class="wordmark__symbol">PS<span>.</span></span>
+      <span class="wordmark__label">PRANAY SAXENA<small>PERSONAL ARCHIVE / 2026</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home" data-nav="home">01 <span>Intro</span></a>
+      <a href="#about" data-nav="about">02 <span>About</span></a>
+      <a href="#technology" data-nav="technology">03 <span>Technology</span></a>
+      <a href="#projects" data-nav="projects">04 <span>Projects</span></a>
+      <a href="#contact" data-nav="contact">05 <span>Contact</span></a>
+    </nav>
+    <span class="topbar__status"><i aria-hidden="true"></i> AVAILABLE FOR OPPORTUNITIES</span>
   </header>
 
-  <main>
-    <div class="wrap">
-
-      <section id="projects">
-        <h2>Projects</h2>
-
-        <div class="project">
-          <h3>FG-HSWIN-CFA — ECG Arrhythmia Classification</h3>
-          <p class="status">In progress · milestones 1–5 of 25 complete</p>
-          <p class="desc">A from-scratch implementation of the FG-HSWIN-CFA architecture for classifying arrhythmias on the MIT-BIH Arrhythmia Database. Built around a strict, config-driven, research-integrity-first design, with reproducibility targeted across local, Colab, and Kaggle environments. Work so far covers the project skeleton, a MIT-BIH downloader, dataset exploration mapped to the AAMI EC57 standard, visualization tooling, and R-peak-centered beat segmentation.</p>
-          <div class="tags"><span>Python</span><span>Signal Processing</span><span>Deep Learning</span><span>Reproducible Research</span></div>
-        </div>
-
-        <div class="project">
-          <h3>FactLens AI</h3>
-          <p class="desc">A fact-checking and NLP-based application for verifying claims, built as part of an independently architected full-stack portfolio.</p>
-          <div class="tags"><span>NLP</span><span>Full-Stack</span></div>
-        </div>
-
-        <div class="project">
-          <h3>SmartLife AI</h3>
-          <p class="desc">A full-stack, AI-driven application project designed and built independently.</p>
-          <div class="tags"><span>AI</span><span>Full-Stack</span></div>
-        </div>
-
-        <div class="project">
-          <h3>ElderShield</h3>
-          <p class="desc">An IoT and health-data project focused on elder care, combining device data with health monitoring logic.</p>
-          <div class="tags"><span>IoT</span><span>Health Data</span></div>
-        </div>
-      </section>
-
-      <section id="skills">
-        <h2>Skills &amp; Certifications</h2>
-        <div class="skills-grid">
-          <div>
-            <h4>Certifications</h4>
-            <p>AWS · IBM · Coursera</p>
-          </div>
-          <div>
-            <h4>Focus areas</h4>
-            <p>Full-stack web, applied ML/AI, systems-level engineering</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="education">
-        <h2>Education</h2>
-        <div class="edu-item">
-          <div>
-            <strong>B.Tech, Computer Science Engineering</strong><br>
-            Graphic Era Deemed to be University, Dehradun
-          </div>
-          <div class="when">2029</div>
-        </div>
-      </section>
-
+  <div class="environment" aria-hidden="true">
+    <div class="environment__atmosphere depth-layer" data-depth="0.12"></div>
+    <div class="environment__mist depth-layer" data-depth="0.25"></div>
+    <div class="environment__stars depth-layer" data-depth="0.35"></div>
+    <div class="environment__architecture depth-layer" data-depth="0.7">
+      <div class="architecture__portal">
+        <div class="portal__outer"></div>
+        <div class="portal__inner"></div>
+        <div class="portal__crossbar"></div>
+      </div>
+      <div class="architecture__fin architecture__fin--left"></div>
+      <div class="architecture__fin architecture__fin--right"></div>
+      <div class="architecture__monolith">
+        <span></span><i></i>
+      </div>
+      <div class="architecture__ring"></div>
+      <div class="architecture__horizon"></div>
+      <div class="architecture__beacon"></div>
     </div>
+    <div class="environment__floor depth-layer" data-depth="1.15">
+      <div class="floor__plane"></div>
+      <div class="floor__reflection"></div>
+    </div>
+    <div class="environment__particles">
+      <i class="particle" data-depth="0.3"></i>
+      <i class="particle" data-depth="0.5"></i>
+      <i class="particle" data-depth="0.8"></i>
+      <i class="particle" data-depth="0.4"></i>
+      <i class="particle" data-depth="0.65"></i>
+      <i class="particle" data-depth="0.35"></i>
+      <i class="particle" data-depth="0.75"></i>
+      <i class="particle" data-depth="0.55"></i>
+      <i class="particle" data-depth="0.45"></i>
+      <i class="particle" data-depth="0.7"></i>
+      <i class="particle" data-depth="0.32"></i>
+      <i class="particle" data-depth="0.6"></i>
+    </div>
+    <div class="environment__grain"></div>
+  </div>
+
+  <main class="journey" id="main">
+    <section class="scene scene--intro" id="home" data-scene="home" aria-labelledby="intro-title">
+      <div class="scene__content scene__content--intro container">
+        <div class="intro-copy">
+          <p class="eyebrow"><span>FIELD 00</span> / INTRODUCTION</p>
+          <h1 class="display-title reactive-type" id="intro-title" data-reactive-type>
+            <span>PRANAY</span>
+            <span class="display-title__last">SAXENA<span class="title-period">.</span></span>
+          </h1>
+          <p class="intro-role">Full Stack Developer <span>/</span> Cloud Engineering Enthusiast</p>
+          <p class="intro-line">Building digital systems.<br>Exploring beyond the interface.</p>
+          <a class="scene-link" href="#about"><span>ENTER THE ARCHIVE</span><span class="scene-link__arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="intro-coordinate" aria-label="Portfolio information">
+          <span class="coordinate-line"></span>
+          <p>COMPUTER SCIENCE<br>&amp; ENGINEERING</p>
+          <p class="coordinate-muted">A collection of work,<br>curiosity and direction.</p>
+          <span class="coordinate-index">01 — 05</span>
+        </aside>
+        <span class="scene-caption">A PERSONAL ARCHIVE / EST. 2026</span>
+      </div>
+    </section>
+
+    <section class="scene scene--about" id="about" data-scene="about" aria-labelledby="about-title">
+      <div class="scene__content container">
+        <div class="scene-heading">
+          <p class="eyebrow"><span>FIELD 01</span> / ORIGIN</p>
+          <h2 class="section-title reactive-type" id="about-title" data-reactive-type>About <span>me.</span></h2>
+        </div>
+        <div class="about-layout">
+          <figure class="portrait-object depth-object">
+            <div class="portrait-object__frame">
+              <span class="portrait-object__corner portrait-object__corner--tl"></span>
+              <img src="images/profile.png" alt="Portrait of Pranay Saxena" width="292" height="273" loading="lazy">
+              <span class="portrait-object__corner portrait-object__corner--br"></span>
+            </div>
+            <figcaption><span>PS / 001</span> PRANAY SAXENA · PROFILE STUDY</figcaption>
+          </figure>
+          <div class="about-copy">
+            <p class="about-copy__lead">I’m a BTech Computer Science Engineering student at Graphic Era (Deemed to be) University.</p>
+            <p>I’m interested in software engineering, full-stack development and cloud technologies. I enjoy building practical applications, learning how systems fit together, and turning ideas into useful software.</p>
+            <div class="education-mark">
+              <span class="education-mark__rule"></span>
+              <div>
+                <span class="micro-label">EDUCATION</span>
+                <strong>Graphic Era (Deemed to be) University</strong>
+                <span>BTech · Computer Science Engineering</span>
+              </div>
+            </div>
+            <a class="text-rail" href="#technology"><span>CONTINUE TO THE TOOLSET</span><span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--technology" id="technology" data-scene="technology" aria-labelledby="technology-title">
+      <div class="scene__content container">
+        <div class="scene-heading scene-heading--split">
+          <div>
+            <p class="eyebrow"><span>FIELD 02</span> / MATERIALS</p>
+            <h2 class="section-title reactive-type" id="technology-title" data-reactive-type>Tools of the <span>trade.</span></h2>
+          </div>
+          <p class="scene-intro">Technologies I work with and continue to explore, arranged as coordinates in the system.</p>
+        </div>
+        <div class="tech-installation">
+          <div class="tech-installation__axis" aria-hidden="true">
+            <span>INTERFACE</span><span>APPLICATION</span><span>INFRASTRUCTURE</span>
+          </div>
+          <div class="tech-constellation" aria-label="Technical skills">
+            <div class="tech-group">
+              <p class="tech-group__label"><span>01</span> LANGUAGE</p>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A programming language in your listed toolkit."><span>C</span><i>01</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A programming language in your listed toolkit."><span>C++</span><i>02</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A programming language in your listed toolkit."><span>Python</span><i>03</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A programming language used across your web projects."><span>JavaScript</span><i>04</i></button>
+            </div>
+            <div class="tech-group">
+              <p class="tech-group__label"><span>02</span> INTERFACE</p>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Markup for structuring web interfaces."><span>HTML</span><i>05</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Styles and visual systems for web interfaces."><span>CSS</span><i>06</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A frontend library in your listed toolkit."><span>React</span><i>07</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A framework in your listed frontend toolkit."><span>Next.js</span><i>08</i></button>
+            </div>
+            <div class="tech-group">
+              <p class="tech-group__label"><span>03</span> SYSTEMS</p>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Runtime technology in your backend toolkit."><span>Node.js</span><i>09</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A backend framework in your listed toolkit."><span>Express.js</span><i>10</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A backend framework in your listed toolkit."><span>FastAPI</span><i>11</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="An approach used by your backend projects."><span>REST APIs</span><i>12</i></button>
+            </div>
+            <div class="tech-group">
+              <p class="tech-group__label"><span>04</span> INFRASTRUCTURE</p>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Cloud engineering is one of your areas of interest."><span>Cloud Engineering</span><i>13</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Cloud infrastructure in your listed toolkit."><span>AWS EC2</span><i>14</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A container tool in your listed toolkit."><span>Docker</span><i>15</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="A database in your listed toolkit."><span>PostgreSQL</span><i>16</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Database query language in your listed toolkit."><span>SQL</span><i>17</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Version control in your listed toolkit."><span>Git</span><i>18</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Code hosting and collaboration in your listed toolkit."><span>GitHub</span><i>19</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="Your development editor."><span>VS Code</span><i>20</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="An area of continuing interest."><span>Generative AI fundamentals</span><i>21</i></button>
+              <button class="tech-node" type="button" aria-pressed="false" data-detail="An area of continuing interest."><span>AI integration</span><i>22</i></button>
+            </div>
+          </div>
+          <p class="tech-readout" id="tech-readout" aria-live="polite">SELECT A MARKER TO INSPECT ITS PLACE IN THE SYSTEM.</p>
+          <span class="installation-caption">A WORKING TOOLSET / CONTINUOUSLY DEVELOPING</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--projects" id="projects" data-scene="projects" aria-labelledby="projects-title">
+      <div class="scene__content container">
+        <div class="scene-heading scene-heading--split">
+          <div>
+            <p class="eyebrow"><span>FIELD 03</span> / BUILT SYSTEMS</p>
+            <h2 class="section-title reactive-type" id="projects-title" data-reactive-type>Selected <span>work.</span></h2>
+          </div>
+          <p class="scene-intro">A few projects exploring useful software, practical interfaces and connected systems.</p>
+        </div>
+        <div class="project-rail">
+          <article class="project-object depth-object">
+            <div class="project-object__index"><span>01</span><i></i></div>
+            <div class="project-object__body">
+              <p class="project-object__type">AI / INFORMATION</p>
+              <h3 class="reactive-type" data-reactive-type>FactLens AI</h3>
+              <p>An AI-oriented fact-checking project focused on analysing information and exploring machine learning concepts.</p>
+              <ul class="project-materials" aria-label="Technologies used">
+                <li>React</li><li>Python</li><li>FastAPI</li>
+              </ul>
+            </div>
+            <div class="project-object__links">
+              <a href="https://github.com/pranaysaxena-glitch/factlens-ai" target="_blank" rel="noopener noreferrer">REPOSITORY <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-object depth-object">
+            <div class="project-object__index"><span>02</span><i></i></div>
+            <div class="project-object__body">
+              <p class="project-object__type">SAFETY / COMMUNICATION</p>
+              <h3 class="reactive-type" data-reactive-type>ElderShield</h3>
+              <p>A software project focused on user safety and communication, incorporating backend functionality and OTP-based authentication.</p>
+              <ul class="project-materials" aria-label="Technologies used">
+                <li>Node.js</li><li>Express.js</li><li>OTP authentication</li><li>SMS integration</li>
+              </ul>
+            </div>
+            <div class="project-object__links">
+              <a href="https://github.com/pranaysaxena-glitch/Eldershield" target="_blank" rel="noopener noreferrer">REPOSITORY <span aria-hidden="true">↗</span></a>
+              <a href="https://pranaysaxena-glitch.github.io/Eldershield/" target="_blank" rel="noopener noreferrer">LIVE DEMO <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-object depth-object">
+            <div class="project-object__index"><span>03</span><i></i></div>
+            <div class="project-object__body">
+              <p class="project-object__type">CAMPUS / VIRTUAL SPACE</p>
+              <h3 class="reactive-type" data-reactive-type>Virtual Campus ERP</h3>
+              <p>A virtual campus platform concept designed to bring academic resources, virtual interactions, and campus-related functionality into one environment.</p>
+              <ul class="project-materials" aria-label="Technologies used">
+                <li>JavaScript</li><li>Frontend development</li><li>Application logic</li>
+              </ul>
+            </div>
+            <div class="project-object__links">
+              <a href="https://github.com/eduverse-by-nexora/eduverse" target="_blank" rel="noopener noreferrer">REPOSITORY <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/eduverse-by-nexora/eduverse" target="_blank" rel="noopener noreferrer">LIVE DEMO <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--contact" id="contact" data-scene="contact" aria-labelledby="contact-title">
+      <div class="scene__content container">
+        <div class="scene-heading">
+          <p class="eyebrow"><span>FIELD 04</span> / OPEN CHANNEL</p>
+          <h2 class="section-title reactive-type" id="contact-title" data-reactive-type>Let’s build <span>what’s next.</span></h2>
+        </div>
+        <div class="contact-layout">
+          <p class="contact-statement">Interested in connecting, exploring opportunities, and working on meaningful software projects.</p>
+          <div class="contact-portal">
+            <a class="contact-link" href="mailto:officialpranaysaxena363@gmail.com">
+              <span class="contact-link__label">EMAIL</span>
+              <span class="contact-link__value">officialpranaysaxena363@gmail.com</span>
+              <span class="contact-link__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="https://github.com/pranaysaxena-glitch" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link__label">GITHUB</span>
+              <span class="contact-link__value contact-link__action">VIEW PROFILE</span>
+              <span class="contact-link__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/pranay-saxena-516b15385/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link__label">LINKEDIN</span>
+              <span class="contact-link__value contact-link__action">VIEW PROFILE</span>
+              <span class="contact-link__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact-foot">
+          <a class="resume-link" href="resume.txt" download><span>DOWNLOAD RÉSUMÉ</span><span aria-hidden="true">↓</span></a>
+          <p>THANK YOU FOR EXPLORING THIS SPACE.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <p>Get in touch:</p>
-      <div class="contact-links">
-        <a href="https://github.com/pranaysaxena-glitch" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/pranay-saxena-516b15385/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="fine-print">© 2026 Pranay Saxena</p>
-    </div>
+  <footer class="site-footer">
+    <a class="wordmark wordmark--footer" href="#home"><span class="wordmark__symbol">PS<span>.</span></span><span class="wordmark__label">PRANAY SAXENA<small>BACK TO ORIGIN ↑</small></span></a>
+    <span>INDEPENDENTLY BUILT / HTML · CSS · JS</span>
+    <span>© 2026</span>
   </footer>
-
 </body>
 </html>
